@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Amal Babu | Embedded Systems & Computer Vision Engineer</title>
+  <!-- Google Fonts: Inter + Fira Code for sleek tech look -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f0f4f8;
+      color: #111827;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 1.8rem;
+    }
+
+    /* Hero Section — Premium Deep Slate Gradient */
+    .hero-section {
+      background: linear-gradient(135deg, #0A1927 0%, #123e3c 100%);
+      border-radius: 32px;
+      margin-bottom: 2rem;
+      padding: 2.2rem 2.4rem;
+      color: white;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .hero-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .hero-content h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(to right, #ffffff, #b9f3f0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-tagline {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #d1f0ed;
+      margin-bottom: 1rem;
+      border-left: 3px solid #2dd4bf;
+      padding-left: 1rem;
+    }
+
+    .contact-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.2rem;
+    }
+
+    .contact-chip {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(4px);
+      padding: 0.4rem 1rem;
+      border-radius: 60px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s;
+    }
+
+    .contact-chip i {
+      font-size: 0.9rem;
+      color: #a7f3d0;
+    }
+
+    .social-links-pro {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .social-links-pro a {
+      background: rgba(255,255,255,0.1);
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .social-links-pro a:hover {
+      background: #2dd4bf;
+      color: #0a1927;
+      transform: translateY(-2px);
+      border-color: transparent;
+    }
+
+    .avatar-circle {
+      background: linear-gradient(145deg, #2dd4bf, #0f766e);
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #0f2f2b;
+      box-shadow: 0 15px 30px -8px rgba(0,0,0,0.3);
+      border: 3px solid rgba(255,255,255,0.6);
+      overflow: hidden;
+    }
+    
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Section Cards */
+    .section-wrapper {
+      margin-bottom: 2rem;
+    }
+
+    .section-card {
+      background: white;
+      border-radius: 28px;
+      padding: 1.8rem 2rem;
+      transition: all 0.2s;
+      border: 1px solid #eef2f8;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02);
+    }
+
+    .section-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-left: 5px solid #0f766e;
+      padding-left: 1.2rem;
+      color: #0f172a;
+      letter-spacing: -0.3px;
+    }
+
+    .section-title i {
+      color: #0f766e;
+      font-size: 1.6rem;
+    }
+
+    /* Skills Panel */
+    .skills-panel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .skill-domain {
+      background: #f8fafc;
+      border-radius: 20px;
+      padding: 1rem 1.4rem;
+      flex: 1 1 220px;
+      border: 1px solid #e2edf2;
+    }
+    .skill-domain h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      color: #115e59;
+    }
+    .skill-domain ul {
+      list-style: none;
+    }
+    .skill-domain li {
+      font-size: 0.88rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .skill-domain li i {
+      width: 20px;
+      color: #2c7a7b;
+    }
+
+    /* Projects Grid */
+    .grid-projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.6rem;
+    }
+    .project-tile {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 1.3rem 1.5rem;
+      border: 1px solid #e9f0f5;
+      transition: all 0.25s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+    .project-tile:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+      border-color: #cbdde9;
+    }
+    .project-tile h3 {
+      font-size: 1.22rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 0.6rem;
+      color: #0f172a;
+    }
+    .project-tile p {
+      font-size: 0.88rem;
+      color: #1e293b;
+      line-height: 1.45;
+    }
+    .tech-badge {
+      display: inline-block;
+      background: #eef2ff;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-top: 0.7rem;
+      color: #0f3b3a;
+    }
+
+    /* Experience Grid */
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.4rem;
+    }
+    .exp-card {
+      background: #fefefe;
+      border-radius: 20px;
+      padding: 1.2rem 1.3rem;
+      border-left: 4px solid #2dd4bf;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .exp-card h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .exp-card .sub {
+      font-size: 0.75rem;
+      color: #4b5563;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.3px;
+    }
+
+    /* Achievements */
+    .achievements-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 0.5rem;
+    }
+    .achievement-badge {
+      background: #f1f5f9;
+      border-radius: 40px;
+      padding: 0.45rem 1.2rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.1s;
+    }
+    .achievement-badge i {
+      color: #eab308;
+    }
+    hr.divider-light {
+      margin: 1rem 0;
+      border: 0;
+      height: 1px;
+      background: linear-gradient(90deg, #d1dbe8, transparent);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.8rem;
+      color: #5b6e8c;
+      padding: 1rem;
+    }
+
+    @media (max-width: 700px) {
+      .container {
+        padding: 1.2rem;
+      }
+      .hero-section {
+        padding: 1.5rem;
+      }
+      .hero-content h1 {
+        font-size: 2.2rem;
+      }
+      .section-card {
+        padding: 1.2rem;
+      }
+      .section-title {
+        font-size: 1.4rem;
+      }
+    }
+    a {
+      text-decoration: none;
+    }
+    .text-accent {
+      color: #0f766e;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- ========== PROFESSIONAL HERO SECTION ========= -->
+  <div class="hero-section">
+    <div class="hero-flex">
+      <div class="hero-content">
+        <h1>Amal Babu</h1>
+        <div class="hero-tagline">
+          Embedded Systems · Computer Vision · Automation
+        </div>
+        <div class="contact-flex">
+          <span class="contact-chip"><i class="fas fa-map-marker-alt"></i> Koratty, Kerala, India</span>
+          <span class="contact-chip"><i class="fas fa-phone-alt"></i> +91 9497273607</span>
+          <span class="contact-chip"><i class="fas fa-envelope"></i> amalbelamkunnapuzha@gmail.com</span>
+        </div>
+        <div class="social-links-pro">
+          <a href="https://www.linkedin.com/in/amal-babu-5a5664291" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>
+          <a href="https://github.com/AmalBabu2525" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+          <a href="#" target="_blank" rel="noopener"><i class="fab fa-kaggle"></i> Kaggle: AmalBabu25</a>
+        </div>
+      </div>
+             <div class="avatar-circle">
+          <img id="profileImage" src="myself.jpeg" alt="Amal Babu" onerror="handleImageError()">
+          <span id="avatarInitials"></span>
+        </div>
+    </div>
+  </div>
+
+  <!-- ========== PROFILE SUMMARY ========= -->
+  <div class="section-wrapper">
+    <div class="section-card">
+      <div class="section-title">
+        <i class="fas fa-address-card"></i>
+        <span>Professional Profile</span>
+      </div>
+      <p style="font-size: 1rem; line-height: 1.55; color: #1e293b;">Engineering undergraduate specializing in <strong class="text-accent">embedded systems, computer vision, and automation</strong>. Proven ability to build real-world solutions integrating hardware and software. National-level Tinkethon winner with leadership experience as a <strong>PALS Student Leader</strong> and project coordinator. Passionate about developing intelligent, user-interactive systems that bridge the physical and digital worlds.</p>
+    </div>
+  </div>
+
+  <!-- ========== EDUCATION + TECHNICAL SKILLS SIDE BY SIDE ========= -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.8rem; margin-bottom: 2rem;">
+    <!-- Education card refined -->
+    <div class="section-card" style="margin-bottom: 0;">
+      <div class="section-title" style="border-left-color: #2c7da0;">
+        <i class="fas fa-graduation-cap"></i> <span>Education</span>
+      </div>
+      <div>
+        <p><i class="fas fa-university" style="width: 1.6rem; color:#0f766e;"></i> <strong>B.Tech (Ongoing)</strong><br>Federal Institute of Science and Technology (FISAT)<br>APJ Abdul Kalam Technological University (KTU) | 2023 – Present</p>
+        <p style="margin-top: 14px;"><i class="fas fa-school"></i> <strong>Higher Secondary (CBSE)</strong><br>Naipunnya Public School, Edakunnu<br>Class XII: 80% (2023) | Class X: 87% (2021)</p>
+      </div>
+    </div>
+    <!-- Technical Skills Modern panel -->
+    <div class="section-card" style="margin-bottom: 0;">
+      <div class="section-title" style="border-left-color: #2c7da0;">
+        <i class="fas fa-microchip"></i> <span>Core Competencies</span>
+      </div>
+      <div class="skills-panel">
+        <div class="skill-domain">
+          <h3><i class="fas fa-code"></i> Languages & Web</h3>
+          <ul><li><i class="fab fa-python"></i> Python, C</li><li><i class="fab fa-html5"></i> HTML, CSS</li></ul>
+        </div>
+        <div class="skill-domain">
+          <h3><i class="fas fa-microchip"></i> Embedded & CV</h3>
+          <ul><li><i class="fas fa-microchip"></i> Arduino, ESP32</li><li><i class="fas fa-eye"></i> OpenCV (Gesture, Eye-Blink)</li><li>Ultrasonic, Gas Sensors</li></ul>
+        </div>
+        <div class="skill-domain">
+          <h3><i class="fas fa-robot"></i> Automation</h3>
+          <ul><li>Real-Time Systems</li><li>Control Systems</li><li>IoT Integration</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== PROJECTS SHOWCASE ========= -->
+  <div class="section-wrapper">
+    <div class="section-card">
+      <div class="section-title">
+        <i class="fas fa-flask"></i>
+        <span>Engineering Projects</span>
+      </div>
+      <div class="grid-projects">
+        <div class="project-tile"><h3><i class="fas fa-eye"></i> Eye Blink Controlled Media</h3><p>Real-time media play/pause using OpenCV & dlib. Hands-free accessibility solution with high accuracy blink detection.</p><span class="tech-badge">OpenCV · Python</span></div>
+        <div class="project-tile"><h3><i class="fas fa-hand-peace"></i> Gesture Music Controller</h3><p>Vision-based gesture recognition to control volume & playback — touchless interaction for smart environments.</p><span class="tech-badge">MediaPipe · OpenCV</span></div>
+        <div class="project-tile"><h3><i class="fas fa-ruler-combined"></i> Distance-Based Volume</h3><p>Ultrasonic sensor & Arduino adjusts audio volume based on user proximity, creative use of sensor fusion.</p><span class="tech-badge">Embedded C · Sensors</span></div>
+        <div class="project-tile"><h3><i class="fas fa-tint"></i> Blood Bank Web App</h3><p>Donor management & real-time blood search platform to streamline emergency requests.</p><span class="tech-badge">HTML/CSS · JS</span></div>
+        <div class="project-tile"><h3><i class="fas fa-hard-hat"></i> Safety Jacket for Miners</h3><p>Wearable with gas sensors & emergency alerts; improves safety in hazardous environments.</p><span class="tech-badge">ESP32 · IoT</span></div>
+        <div class="project-tile"><h3><i class="fas fa-solar-panel"></i> Solar Panel Cleaner</h3><p>Automated cleaning system to enhance photovoltaic efficiency using wiper mechanism & moisture detection.</p><span class="tech-badge">Ongoing R&D</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== EXPERIENCE & LEADERSHIP ========= -->
+  <div class="section-wrapper">
+    <div class="section-card">
+      <div class="section-title">
+        <i class="fas fa-briefcase"></i>
+        <span>Experience & Leadership</span>
+      </div>
+      <div class="exp-grid">
+        <div class="exp-card"><h4>Intern – Kerala State Electricity Board (KSEB Ltd.)</h4><div class="sub"><i class="far fa-calendar-alt"></i> 2024</div><p>Exposure to substation automation, real-time load monitoring and energy management systems.</p></div>
+        <div class="exp-card"><h4>PALS Student Leader (2025–26)</h4><div class="sub"><i class="fas fa-chalkboard-user"></i> Peer Mentorship</div><p>Leading technical innovation programs, coordinating national-level tinkering events & mentoring juniors in embedded projects.</p></div>
+        <div class="exp-card"><h4>Project Coordinator – Mulearn FISAT</h4><div class="sub"><i class="fas fa-tasks"></i> Cross-functional leadership</div><p>Managed project pipelines, organized workshops, and led team collaboration for student developer community.</p></div>
+        <div class="exp-card"><h4>Web Team Member – ARCANE 2.0</h4><div class="sub"><i class="fas fa-globe"></i> Tech-fest digital presence</div><p>Developed responsive web interfaces & optimized user experience for flagship college techno-cultural fest.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== ACHIEVEMENTS & RECOGNITION ========= -->
+  <div class="section-wrapper">
+    <div class="section-card">
+      <div class="section-title">
+        <i class="fas fa-medal"></i>
+        <span>Awards & Recognitions</span>
+      </div>
+      <div class="achievements-list">
+        <span class="achievement-badge"><i class="fas fa-trophy"></i> Winner – PALS Tinkethon (National)</span>
+        <span class="achievement-badge"><i class="fas fa-trophy"></i> Winner – PALS Tinkethon (State)</span>
+        <span class="achievement-badge"><i class="fas fa-robot"></i> Finalist – GenAI Competition (Devpost)</span>
+        <span class="achievement-badge"><i class="fas fa-lightbulb"></i> Finalist – College Ideathon</span>
+        <span class="achievement-badge"><i class="fas fa-chart-line"></i> PALS Innowah Cluster Finals (State)</span>
+        <span class="achievement-badge"><i class="fas fa-award"></i> Second Prize – Think2Impact (State)</span>
+      </div>
+      <hr class="divider-light">
+    </div>
+  </div>
+
+  <!-- ========== INNOVATION & RESEARCH FOCUS ========= -->
+  <div class="section-wrapper">
+    <div class="section-card" style="background: linear-gradient(115deg, #ffffff 0%, #fafefd 100%);">
+      <div class="section-title">
+        <i class="fas fa-rocket"></i>
+        <span>Innovation & Research Focus</span>
+      </div>
+      <p>🏆 National Tinkethon winner with expertise in <strong>human-computer interaction, edge AI, and assistive tech</strong>. Proven track record of building intelligent systems: from gesture-controlled interfaces to smart wearables for industrial safety. Currently exploring <strong>real-time computer vision on edge devices</strong> and automated solar solutions. Combining leadership in tech communities with hands-on prototyping to drive meaningful impact.</p>
+      <div style="margin-top: 1rem; display: flex; gap: 10px; flex-wrap: wrap;">
+        <span class="tech-badge" style="background:#d9f0ec;"><i class="fas fa-microchip"></i> ESP32-CAM</span>
+        <span class="tech-badge" style="background:#d9f0ec;"><i class="fas fa-chart-line"></i> Edge Computing</span>
+        <span class="tech-badge" style="background:#d9f0ec;"><i class="fas fa-hand-peace"></i> Gesture Interfaces</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Amal Babu — Embedded Systems & Computer Vision Portfolio | Based in Koratty, Kerala</p>
+    <p style="margin-top: 6px;"><i class="fas fa-envelope-open-text"></i> amalbelamkunnapuzha@gmail.com  |  <i class="fas fa-phone-alt"></i> +91 9497273607</p>
+  </footer>
+</div>
+</body>
+</html>
